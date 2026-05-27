@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Chores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            padding: 50px;
+            width: 95%;
+            height: 95%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2C3E50;
+            font-size: 64px;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .date {
+            color: #7F8C8D;
+            font-size: 24px;
+        }
+
+        .chores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            flex: 1;
+        }
+
+        .child-column {
+            background: #F8F9FA;
+            border-radius: 20px;
+            border: 3px solid #E9ECEF;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .child-header {
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+            color: white;
+            padding: 25px;
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .chores-list {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .chore-item {
+            background: white;
+            padding: 18px;
+            border-radius: 14px;
+            border: 2px solid #DDD;
+            text-align: center;
+            font-size: 20px;
+            color: #2C3E50;
+            font-weight: 600;
+        }
+
+        .archie-item {
+            background: white;
+            padding: 18px;
+            border-radius: 14px;
+            border: 2px solid #DDD;
+            text-align: center;
+            font-size: 16px;
+            color: #2C3E50;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .archie-emoji {
+            font-size: 60px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Today's Chores</h1>
+            <div class="date" id="date"></div>
+        </div>
+
+        <div class="chores-grid">
+            <!-- Breton -->
+            <div class="child-column">
+                <div class="child-header">Breton</div>
+                <div class="chores-list">
+                    <div class="chore-item">Take out trash</div>
+                    <div class="chore-item">Dishwasher</div>
+                    <div class="chore-item">Sweep kitchen</div>
+                    <div class="chore-item">Feed pets</div>
+                </div>
+            </div>
+
+            <!-- Selah -->
+            <div class="child-column">
+                <div class="child-header">Selah</div>
+                <div class="chores-list">
+                    <div class="chore-item">Wipe counters</div>
+                    <div class="chore-item">Unload dishes</div>
+                    <div class="chore-item">Fold towels</div>
+                    <div class="chore-item">Water pets</div>
+                </div>
+            </div>
+
+            <!-- Lainie -->
+            <div class="child-column">
+                <div class="child-header">Lainie</div>
+                <div class="chores-list">
+                    <div class="chore-item">Clear table</div>
+                    <div class="chore-item">Put away silverware</div>
+                    <div class="chore-item">Match socks</div>
+                    <div class="chore-item">Tidy entryway</div>
+                </div>
+            </div>
+
+            <!-- Archie -->
+            <div class="child-column">
+                <div class="child-header">Archie</div>
+                <div class="chores-list">
+                    <div class="archie-item">
+                        <div class="archie-emoji">🧸</div>
+                        <div>Toys in bins</div>
+                    </div>
+                    <div class="archie-item">
+                        <div class="archie-emoji">👕</div>
+                        <div>Dirty clothes</div>
+                    </div>
+                    <div class="archie-item">
+                        <div class="archie-emoji">🍽️</div>
+                        <div>Carry napkins</div>
+                    </div>
+                    <div class="archie-item">
+                        <div class="archie-emoji">🐕</div>
+                        <div>Help feed pets</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dateElement = document.getElementById('date');
+        const today = new Date();
+        const options = { weekday: 'long', month: 'short', day: 'numeric' };
+        const dateString = today.toLocaleDateString('en-US', options);
+        dateElement.textContent = `📅 ${dateString}`;
+    </script>
+</body>
+</html>
